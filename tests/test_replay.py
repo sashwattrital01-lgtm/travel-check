@@ -11,6 +11,11 @@ from replay import COHORTS, POLICIES, ROOT, Replay, groups, interval, summary
 client = TestClient(app)
 
 
+def test_empty_history_cannot_fit():
+    with pytest.raises(ValueError, match="training event"):
+        groups([])
+
+
 def test_no_outcomes_and_empirical_smoothing():
     assert interval(0, 0) is None
     assert interval(0, 10)[1] == pytest.approx(0.2775328, abs=1e-6)

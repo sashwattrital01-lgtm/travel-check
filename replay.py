@@ -51,7 +51,10 @@ def groups(rows):
     for _, g, n, k in rows:
         train[g][0] += n
         train[g][1] += k
-    base = sum(x[1] for x in train) / sum(x[0] for x in train)
+    total = sum(x[0] for x in train)
+    if total <= 0:
+        raise ValueError("At least one eligible training event is required")
+    base = sum(x[1] for x in train) / total
     result = []
     for i, (n, k) in enumerate(train):
         risk = (k + PRIOR_WEIGHT * base) / (n + PRIOR_WEIGHT)

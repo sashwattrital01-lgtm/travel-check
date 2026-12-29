@@ -47,7 +47,7 @@ def csv_report(result):
 
 
 def pct(x):
-    return "N/A" if x is None else f"{x:.2%}"
+    return "N/A" if x is None else f"{x:.3%}"
 
 
 def pdf_report(result, meta):
@@ -104,7 +104,7 @@ def pdf_report(result, meta):
     label(499, 458, s["end"], 9)
     label(38, 418, "Policy comparison", 14, ink, True)
     for x, t in zip(
-        [38, 188, 285, 378, 472], ["Policy", "Prompts", "Rate", "Reached", "Recall"], strict=False
+        [38, 188, 285, 378, 472], ["Policy", "Prompts", "Rate", "Reached", "Precision"], strict=True
     ):
         label(x, 392, t, 9)
     for i, (name, p) in enumerate(result["policies"].items()):
@@ -118,9 +118,9 @@ def pdf_report(result, meta):
                 f"{p['prompts']:,}",
                 pct(p["rate"]),
                 f"{p['hits']} / {p['labels']}",
-                pct(p["recall"]),
+                pct(p["precision"]),
             ],
-            strict=False,
+            strict=True,
         ):
             label(x, y, t, 10, ink, name == s["policy"])
     ci = m["recall_ci"]
