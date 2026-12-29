@@ -1,0 +1,711 @@
+﻿@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+@media (min-width: 1550px) {
+  .activity,
+  .geography {
+    min-height: 405px;
+  }
+}
+@media (max-width: 1250px) {
+  .wrap {
+    width: 94%;
+  }
+  .filters label,
+  .filters .speed {
+    gap: 10px;
+  }
+  .stats,
+  .split,
+  main.wrap {
+    gap: 14px;
+  }
+  .filters {
+    padding: 12px 16px;
+  }
+  .stat {
+    padding: 18px 16px;
+  }
+  .stat strong {
+    font-size: 27px;
+  }
+  .spark {
+    width: 22%;
+  }
+  .activity,
+  .coverage,
+  .comparison,
+  .essay,
+  .routeList {
+    padding: 18px;
+  }
+  .routeRow {
+    gap: 8px;
+    padding: 13px 16px;
+  }
+  .routeRow > span {
+    font-size: 11.5px;
+  }
+  .geography .cardHead {
+    padding: 18px 16px;
+  }
+  .chartBody {
+    padding-left: 36px;
+  }
+  .compareRow {
+    font-size: 12.5px;
+  }
+  .compareRow em {
+    width: 48%;
+  }
+}
+@media (max-width: 1050px) {
+  .filters .speed {
+    padding: 0 13px;
+  }
+  .speed strong {
+    font-size: 12px;
+    width: 74px;
+  }
+  .filters label {
+    font-size: 12px;
+  }
+  .reset span {
+    display: none;
+  }
+  .filters {
+    min-height: 60px;
+  }
+  .stat h3 {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .stat span {
+    font-size: 11px;
+  }
+  .stat strong {
+    font-size: 24px;
+  }
+  .spark {
+    width: 20%;
+    right: 5%;
+  }
+  .stat .pips i {
+    height: 16px;
+    width: 6px;
+  }
+  .top nav {
+    margin-left: 32px;
+    gap: 21px;
+  }
+  .actions {
+    gap: 14px;
+  }
+  .split {
+    grid-template-columns: minmax(0, 1.4fr) minmax(340px, 1fr);
+  }
+  .activity,
+  .geography {
+    min-height: 340px;
+  }
+  .compareRow em {
+    display: none;
+  }
+  .compareRow {
+    grid-template-columns: 1.3fr 1fr 1fr 0.8fr;
+    gap: 6px;
+  }
+  .comparison .muted {
+    font-size: 11px;
+  }
+  .cardHead h2 {
+    font-size: 16px;
+  }
+  .list button {
+    gap: 7px;
+    font-size: 12px;
+    padding: 13px 4px;
+  }
+  .routes {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .big .map {
+    min-height: 315px;
+  }
+  .routes .list {
+    max-height: 369px;
+  }
+  .chartBody {
+    padding-right: 16px;
+  }
+  .legend {
+    gap: 12px;
+    font-size: 11px;
+  }
+  .map .city {
+    font-size: 15px;
+  }
+  .map svg {
+    min-width: 100%;
+    object-fit: contain;
+  }
+  .filters label:nth-child(3) {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 900px) {
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    padding: 13px 18px;
+    gap: 12px;
+  }
+  .filters .speed {
+    grid-area: 2/1/3/4;
+    padding: 17px 0 5px 0 !important;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .filters label,
+  .filters .speed {
+    font-size: 13px;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .filters label:first-child {
+    justify-content: flex-start;
+  }
+  .reset {
+    padding-left: 16px;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stat {
+    padding: 15px 18px;
+  }
+  .stat h3 {
+    font-size: 13px;
+  }
+  .stat span {
+    font-size: 12px;
+  }
+  .stat strong {
+    font-size: 27px;
+    margin: 10px 0 6px;
+  }
+  .stat .spark {
+    width: 24%;
+  }
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .activity {
+    min-height: 335px;
+  }
+  .geography .map {
+    aspect-ratio: 540/280;
+    max-height: 405px;
+  }
+  .geography {
+    min-height: initial;
+  }
+  .legend {
+    font-size: 12px;
+    gap: 17px;
+  }
+  .actions span {
+    display: none;
+  }
+  .title {
+    gap: 8px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+  }
+  .tools {
+    gap: 9px;
+  }
+  .control,
+  .primary {
+    padding: 0 10px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .tools svg {
+    width: 15px;
+  }
+  .tools svg:last-child {
+    margin: 0;
+  }
+  .compareRow em {
+    display: block;
+    width: 55%;
+  }
+  .compareRow {
+    font-size: 13px;
+    grid-template-columns: 1.2fr 1.4fr 1fr 0.8fr;
+  }
+  .list button {
+    padding: 15px 12px;
+    gap: 16px;
+    font-size: 13px;
+  }
+  .map .city {
+    font-size: 13px;
+  }
+  .actions button:first-child {
+    width: 32px;
+    height: 35px;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .note {
+    align-items: flex-start;
+  }
+  .geography .cardHead {
+    padding: 18px;
+  }
+  .top nav {
+    font-size: 12px;
+    gap: 16px;
+    margin-left: 28px;
+  }
+  .top nav a {
+    font-size: 13px;
+  }
+  .top {
+    height: 64px;
+  }
+  main.wrap {
+    padding-top: 24px;
+  }
+  .muted {
+    font-size: 11px;
+  }
+}
+@media (max-width: 760px) {
+  .top {
+    height: auto;
+    flex-wrap: wrap;
+    padding-top: 13px;
+  }
+  .top nav {
+    width: 100%;
+    order: 3;
+    margin: 9px 0 0;
+    height: 44px;
+    gap: 0;
+    justify-content: space-between;
+  }
+  .top nav a {
+    padding: 0 4px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .brand img {
+    width: 31px;
+  }
+  .toolbar {
+    display: block;
+  }
+  .tools {
+    margin-top: 16px;
+    justify-content: space-between;
+  }
+  .tools > div:first-child {
+    flex: 1;
+  }
+  .tools > div:first-child button.control {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .dates {
+    left: 0;
+    right: auto;
+  }
+  .title {
+    gap: 12px;
+  }
+  .actions span {
+    display: inline;
+  }
+  .actions button:first-child {
+    width: auto;
+  }
+  .actions {
+    gap: 16px;
+  }
+  .wrap {
+    width: 92%;
+  }
+  .stat .spark {
+    max-width: 84px;
+  }
+  .filters {
+    padding: 14px;
+    grid-template-columns: 1fr 1.25fr auto;
+  }
+  .filters label:not(.speed) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+    font-size: 12px;
+  }
+  .filters label:nth-child(3) {
+    padding: 0 0 0 13px;
+  }
+  .filters label:not(.speed) select {
+    font-size: 13px;
+  }
+  .reset {
+    align-self: center;
+    border: 1px solid var(--border2);
+    width: 33px;
+    height: 33px;
+    padding: 0;
+    border-radius: 8px;
+  }
+  .filters .speed {
+    gap: 10px;
+  }
+  .filters .speed span {
+    font-size: 12px;
+  }
+  .note > .link {
+    display: none;
+  }
+  .mapnote {
+    font-size: 10px;
+  }
+  .routes .map {
+    min-height: 210px;
+  }
+  .routes .list {
+    max-height: none;
+  }
+  .note {
+    font-size: 11.5px;
+  }
+  .tick.minor {
+    display: none;
+  }
+}
+@media (max-width: 540px) {
+  .stats {
+    gap: 10px;
+  }
+  .stat {
+    padding: 14px 12px;
+  }
+  .stat strong {
+    font-size: clamp(20px, 5.65vw, 26px);
+    letter-spacing: -0.7px;
+    margin: 12px 0 5px;
+  }
+  .stat h3 {
+    font-size: 11.5px;
+    gap: 6px;
+  }
+  .stat h3 svg {
+    width: 14px;
+    height: 14px;
+  }
+  .stat span {
+    font-size: 10.5px;
+    line-height: 1.3;
+    display: block;
+  }
+  .stat .spark {
+    width: 21%;
+    right: 7%;
+    top: 46%;
+  }
+  .stat .pips {
+    gap: 3px;
+    top: 45%;
+    width: auto;
+  }
+  .stat .pips i {
+    height: 14px;
+    width: 5px;
+  }
+  .filters label:not(.speed) select {
+    font-size: 12px;
+    padding-right: 16px;
+  }
+  .filters {
+    gap: 10px;
+    padding: 12px;
+  }
+  .filters label:nth-child(3) {
+    padding-left: 10px;
+  }
+  .filters .speed {
+    padding-top: 14px !important;
+  }
+  .filters label:not(.speed) > span {
+    font-size: 11px;
+  }
+  .filters .speed strong {
+    width: 68px;
+    font-size: 11px;
+  }
+  .filters .speed span {
+    font-size: 11.5px;
+  }
+  .reset {
+    width: 31px;
+    height: 31px;
+  }
+  .wrap {
+    width: 93%;
+  }
+  .actions {
+    gap: 10px;
+  }
+  .actions button {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .top nav a {
+    font-size: 12.5px;
+  }
+  .top nav svg {
+    width: 15px;
+  }
+  main.wrap {
+    gap: 12px;
+    padding-top: 22px;
+  }
+  .toolbar {
+    margin-bottom: 1px;
+  }
+  .tools {
+    gap: 8px;
+  }
+  .tools .control,
+  .tools .primary {
+    font-size: 11.5px;
+    gap: 5px;
+    padding-inline: 9px;
+  }
+  .title {
+    gap: 10px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+  .badge {
+    font-size: 10.5px;
+  }
+  .dates {
+    width: 93vw;
+  }
+  .pair input[type='date'] {
+    font-size: 12px;
+  }
+  .card {
+    border-radius: 12px;
+  }
+  .activity,
+  .coverage,
+  .comparison,
+  .essay,
+  .routeList {
+    padding: 16px 14px;
+  }
+  .activity {
+    min-height: 312px;
+  }
+  .cardHead h2 {
+    font-size: 15.5px;
+  }
+  .legend {
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 10.5px;
+  }
+  .legend span {
+    gap: 5px;
+  }
+  .legend b {
+    width: 11px;
+  }
+  .legend i {
+    width: 6px;
+    height: 6px;
+  }
+  .tabs button {
+    font-size: 11px;
+    padding: 4px 7px;
+  }
+  .chartBody {
+    padding: 26px 13px 26px 32px;
+  }
+  .rule span,
+  .tick {
+    font-size: 10px;
+  }
+  .rule span {
+    right: calc(100% + 9px);
+  }
+  .chart {
+    min-height: 162px;
+  }
+  .map .city {
+    font-size: 16px;
+  }
+  .mapnote {
+    font-size: 9px;
+    bottom: 6px;
+    right: 6px;
+  }
+  .geography .map,
+  .routes .map {
+    min-height: 210px;
+    aspect-ratio: 1.63;
+  }
+  .geography .cardHead {
+    padding: 14px;
+  }
+  .routeRow {
+    font-size: 12px;
+    padding: 11px 13px;
+    gap: 10px;
+  }
+  .routeName {
+    gap: 5px;
+  }
+  .routeRow > span {
+    font-size: 10.5px;
+  }
+  .compareRow em {
+    display: none;
+  }
+  .compareRow {
+    font-size: 11.5px;
+    grid-template-columns: 1.4fr 0.9fr 0.9fr 0.8fr;
+    gap: 5px;
+  }
+  .compareRow.labels {
+    font-size: 10px;
+  }
+  .compareRow span:first-child {
+    gap: 6px;
+  }
+  .compareRow i {
+    width: 9px;
+    height: 9px;
+  }
+  .comparison .muted {
+    font-size: 10px;
+  }
+  .compareRow[aria-pressed='true'] i {
+    border-width: 2px;
+  }
+  .comparison .cardHead {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .keyRow {
+    font-size: 12px;
+  }
+  footer,
+  footer span {
+    font-size: 10px;
+    gap: 4px;
+  }
+  footer {
+    padding: 15px 0;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  dialog article {
+    padding: 20px;
+  }
+  dialog h2 {
+    font-size: 18px;
+  }
+  .list button {
+    font-size: 12px;
+    padding: 14px 2px;
+    gap: 10px;
+  }
+  .pair {
+    gap: 6px;
+  }
+}
+@media (max-width: 375px) {
+  .stat h3 {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .stat {
+    padding-inline: 9px;
+  }
+  .stat .spark,
+  .actions span,
+  .tools .control svg:last-child,
+  .tools .primary svg:last-child {
+    display: none;
+  }
+  .filters label:not(.speed) select {
+    font-size: 11px;
+  }
+  .tools .control,
+  .tools .primary {
+    font-size: 11px;
+  }
+  .tools .control {
+    justify-content: flex-start !important;
+  }
+  .filters {
+    gap: 6px;
+  }
+  .filters label:nth-child(3) {
+    padding-left: 5px;
+  }
+  .activity .cardHead {
+    flex-wrap: wrap;
+  }
+  .cardHead h2 {
+    font-size: 14px;
+  }
+  .legend {
+    gap: 7px;
+    font-size: 10px;
+  }
+  .compareRow {
+    font-size: 10.5px;
+  }
+  .list button span {
+    gap: 3px;
+  }
+  .routeRow {
+    flex-wrap: wrap;
+  }
+  .routeRow > span {
+    display: none;
+  }
+  .stat span {
+    font-size: 10px;
+  }
+  .pair input[type='date'] {
+    padding-inline: 2px;
+    width: 110px;
+  }
+  .geography .map,
+  .routes .map {
+    min-height: 184px;
+  }
+}
