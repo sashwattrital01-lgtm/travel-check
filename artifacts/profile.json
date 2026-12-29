@@ -1,0 +1,79 @@
+{
+  "ranges": [
+    [
+      "history",
+      "2020-02-03",
+      "2020-11-02",
+      8938831,
+      133,
+      6344837,
+      82
+    ],
+    [
+      "evaluation",
+      "2020-11-03",
+      "2021-02-28",
+      3602611,
+      7,
+      2892103,
+      4
+    ]
+  ],
+  "coverage": [
+    [
+      "ambiguous",
+      12563,
+      0
+    ],
+    [
+      "first",
+      710508,
+      3
+    ],
+    [
+      "measured",
+      792073,
+      0
+    ],
+    [
+      "missing",
+      1118825,
+      3
+    ],
+    [
+      "unmatched",
+      968642,
+      1
+    ]
+  ],
+  "locations": [
+    [
+      "ambiguous",
+      82242
+    ],
+    [
+      "matched",
+      4570603
+    ],
+    [
+      "missing",
+      4638019
+    ],
+    [
+      "unmatched",
+      3250578
+    ]
+  ],
+  "accounts": 3304502,
+  "ingestion": {
+    "attempted": 31269264,
+    "successful": 12541442,
+    "failed": 18727822,
+    "successful_ato": 140,
+    "failed_ato": 1,
+    "rejected": 0,
+    "archive_md5": "cc1b1078b3929650e6c08678caffcc57"
+  },
+  "sha256": "ab5f4c3d65191467f658f67ddff6c2ba2c7da063f984fd51038eccb9a99d59e4",
+  "content_sha256": "243292a47d883f4dd284e6ccd1d440cd854b3864087c5f5c403d9be2bffca395"
+}

@@ -18,3 +18,14 @@ The ingestion specialist owns reproducible acquisition and normalization. The le
 - `data/logins.parquet` holds only successful sign-ins. Fields are `event_id BIGINT` (source index), `ts TIMESTAMP` (source wall time), `uid BIGINT` (signed), `country VARCHAR` (uppercase), `city VARCHAR`, `device VARCHAR` (lowercase device class), and `ato BOOLEAN` (evaluation label only). Trimmed blanks, dashes and unknown category values become null. The output is sorted by index. Build histories by timestamp and handle ties explicitly. Device class cannot establish physical device identity.
 - `data/ingestion.json` records version, archive_md5, parquet_sha256, attempted, successful, failed, successful_ato, failed_ato and rejected. Invalid required fields stop the build with counts. Malformed CSV or a changed header aborts ingestion. Do not commit anything under `data/`.
 - `uv run pytest tests/test_ingest.py` covers ZIP64, integrity checks, retries, cache repair, schema drift, label validity and counts using local fixtures. The lead runs the complete source separately. The source and derived locations are synthetic.
+
+## Analytical handoff
+
+The lead built the successful-event history, model and parity tests. Antigravity recommended rejecting ambiguous cities. Nemotron recommended common eligibility and time splits. DeepSeek specified inclusive ties and descriptive intervals. Sonnet proposed daily anonymous counts and parity checks. FreeLLM Auto flagged timestamp ordering. The implementation excludes all simultaneous observations and the next comparison when the prior timestamp is tied.
+
+Run `uv run python build.py` to generate `artifacts/profile.json` and `artifacts/replay.json.gz`, then `uv run python eda.py` for the split diagnostics. Read positions in each array in this order.
+
+- train holds speed band, novelty mask, eligible count and takeover count. Counts adds a day and location status before these fields. Excluded holds day, exclusion, count and labels.
+- Routes holds a local integer key and two public city names, countries and rounded centroids. Flows holds day, route key, speed band, novelty mask and count. No outcome is linked to a corridor.
+- The speed band is minus one for unavailable, zero for less than 100 km or less than 100 km/h and otherwise the floored hundreds of km/h capped at 15. Novelty bits are 1 for country and 2 for device class.
+- GET /api/meta supplies bounds and fitted strata. GET /api/replay, /api/brief.pdf and /api/daily.csv share start, end, speed, policy and cohort. Date bounds are inclusive. Empty rates return null. GET /health reports the evidence version after startup checks.
