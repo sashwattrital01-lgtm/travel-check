@@ -1,0 +1,35 @@
+[project]
+name = "travel-check"
+version = "1.0.0"
+description = "An offline, defensive replay of verification policies on synthesized sign-ins."
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    "reportlab>=4.4,<5",
+]
+
+[dependency-groups]
+build = [
+    "duckdb>=1.4,<2",
+    "geonamescache>=3,<4",
+]
+dev = [
+    {include-group = "build"},
+    "httpx>=0.27,<1",
+    "pypdf>=6,<8",
+    "pytest>=8.2,<9",
+    "ruff>=0.6,<1",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
