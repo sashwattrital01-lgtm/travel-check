@@ -1,0 +1,59 @@
+name: Verify Travel Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  application:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: '0.13.7'
+          python-version: '3.11'
+      - run: |
+          uv sync --frozen --dev
+          uv run --no-sync ruff check .
+          uv run --no-sync pytest
+          uv run --no-sync python eda.py
+      - working-directory: web
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          npx playwright install --with-deps chromium
+      - name: Verify desktop and mobile journeys
+        run: |
+          uv run --no-sync uvicorn api:app --port 8000 &
+          trap 'kill $!' EXIT
+          curl -fsS --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:8000/health
+          npm --prefix web test -- --reporter=line
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t travelcheck .
+      - name: Check the non-root runtime and offline reports
+        run: |
+          docker run --rm --name travelcheck -d -p 127.0.0.1:8000:8000 travelcheck
+          trap 'docker logs travelcheck; docker stop travelcheck' EXIT
+          base=http://127.0.0.1:8000
+          curl -fsS --retry 30 --retry-delay 2 --retry-all-errors --max-time 5 "$base/health" -o /tmp/health.json
+          jq -e '.integrity_ok' /tmp/health.json
+          test "$(docker exec travelcheck id -u)" = 10001
+          curl -fsS "$base/" | grep -q 'Travel Check'
+          curl -fsS "$base/api/replay" | jq -e '.metrics.prompts == 17594 and .metrics.hits == 4'
+          curl -fsS "$base/api/brief.pdf?policy=speed" -o /tmp/brief.pdf
+          grep -aq '^%PDF' /tmp/brief.pdf
+          curl -fsS "$base/api/daily.csv?policy=context" -o /tmp/daily.csv
+          test "$(wc -l < /tmp/daily.csv)" -eq 119

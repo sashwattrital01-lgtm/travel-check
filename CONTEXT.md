@@ -29,3 +29,9 @@ Run `uv run python build.py` to generate `artifacts/profile.json` and `artifacts
 - Routes holds a local integer key and two public city names, countries and rounded centroids. Flows holds day, route key, speed band, novelty mask and count. No outcome is linked to a corridor.
 - The speed band is minus one for unavailable, zero for less than 100 km or less than 100 km/h and otherwise the floored hundreds of km/h capped at 15. Novelty bits are 1 for country and 2 for device class.
 - GET /api/meta supplies bounds and fitted strata. GET /api/replay, /api/brief.pdf and /api/daily.csv share start, end, speed, policy and cohort. Date bounds are inclusive. Empty rates return null. GET /health reports the evidence version after startup checks.
+
+## Browser and release handoff
+
+The lead implemented all browser views, reports and CI. OpenCode Flint flagged the empty-fit edge case. The service now rejects training without observations. The policy table in the PDF includes precision alongside reached counts. The client fetches evidence only from this service. Production builds generate the cropped map from the locked Natural Earth dependency. Keep web/src/land.json generated and untracked.
+
+The release has 28 Python checks and six user journeys in each of two Chromium viewports. Run them with the commands in README.md. Recheck the content digest, exclusions, aggregate-only release and API-to-report counts whenever evidence changes.
